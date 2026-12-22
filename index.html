@@ -207,12 +207,25 @@
       flex-direction: column;
       align-items: center;
     }
-    .pct-destaque {
+    .litros-destaque {
       font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 700;
       color: var(--header-bg);
-      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+    .litros-destaque .unidade-topo {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 3px;
+    }
+    .pct-secundario {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 4px 0 10px 0;
     }
     .tanque-vertical {
       width: 130px;
@@ -428,7 +441,8 @@
 
       <div class="grid-principal">
         <div class="tanque-col">
-          <div class="pct-destaque"><span id="porcentagemReal">0,0</span>%</div>
+          <div class="litros-destaque"><span id="litrosTopo">0,0</span><span class="unidade-topo">L</span></div>
+          <div class="pct-secundario"><span id="porcentagemReal">0,0</span>%</div>
           <div class="tanque-vertical">
             <div class="tanque-regua"></div>
             <div class="tanque-eixo"></div>
@@ -600,6 +614,7 @@
       document.getElementById('capTotal').innerText = fmt(volumeTotalL, 1);
       document.getElementById('porcentagemReal').innerText = fmt(porcentagemReal, 1);
       document.getElementById('litros').innerText = fmt(litrosAtual, 1);
+      document.getElementById('litrosTopo').innerText = fmt(litrosAtual, 1);
       document.getElementById('ullage').innerText = fmt(ullageL, 1);
       document.getElementById('altura').innerText = fmt(alturaReal, 1);
       document.getElementById('tensao').innerText = fmt(tensaoAtual, 2);
